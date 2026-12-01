@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vitae Luxe — AI Resume Studio</title>
+<style>
+:root{--bg:#0b0b0c;--panel:#151517;--panel2:#1d1d20;--gold:#d8b875;--gold2:#f0d9a5;--ink:#f5f1e8;--muted:#a9a49a;--line:#34312b;--paper:#fffefa;--paperink:#25231f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.top{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#101012;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}.monogram{width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-family:Georgia,serif;font-size:19px}.brand b{font:600 20px Georgia,serif;letter-spacing:.5px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.top-actions{display:flex;gap:8px;align-items:center}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:9px 13px;border-radius:9px}.btn:hover{border-color:var(--gold);color:var(--gold2)}.btn.gold{background:linear-gradient(135deg,#e7cc91,#c49d56);color:#17130c;border:0;font-weight:700}.btn.ghost{background:transparent}.wrap{max-width:1500px;margin:auto;padding:22px;display:grid;grid-template-columns:310px minmax(340px,1fr) minmax(360px,1.05fr);gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;min-width:0}.panel-head{padding:16px 17px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.panel-head h2{font:600 16px Georgia,serif;margin:0}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:1.8px;text-transform:uppercase}.panel-body{padding:16px}.section{margin-bottom:20px}.section h3{font-size:12px;color:var(--gold2);letter-spacing:1px;text-transform:uppercase;margin:0 0 10px}.field{margin:0 0 11px}.field label{display:block;color:#c7c0b2;font-size:11px;margin-bottom:5px}.field input,.field textarea,.field select{width:100%;background:#101012;border:1px solid #38352f;border-radius:8px;padding:9px 10px;color:var(--ink);outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold)}.field textarea{min-height:70px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.hint{color:var(--muted);font-size:11px}.template-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.template{border:1px solid var(--line);border-radius:9px;padding:9px;background:#101012;text-align:left;color:var(--ink)}.template.active{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}.template .swatch{height:36px;border-radius:5px;margin-bottom:7px;background:linear-gradient(90deg,#222 0 32%,#d7b777 32%)}.template:nth-child(2) .swatch{background:linear-gradient(90deg,#20334b 0 34%,#e9e5dc 34%)}.template:nth-child(3) .swatch{background:linear-gradient(90deg,#eee9df 0 34%,#fff 34%)}.template:nth-child(4) .swatch{background:linear-gradient(90deg,#2f2d38 0 34%,#d5c5b6 34%)}.template strong{font-size:11px;display:block}.template small{font-size:10px;color:var(--muted)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tab{font-size:11px;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--muted)}.tab.active{color:var(--gold2);border-color:var(--gold);background:#292319}
+.preview-panel{background:#202023}.preview-toolbar{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;border-bottom:1px solid var(--line)}.preview-toolbar span{font-size:11px;color:var(--muted)}.paper-stage{padding:20px;overflow:auto;max-height:calc(100vh - 150px)}.resume{width:100%;max-width:800px;min-height:980px;margin:0 auto;background:var(--paper);color:var(--paperink);box-shadow:0 12px 45px #0008;display:grid;grid-template-columns:31% 69%;font-family:Arial,sans-serif}
+.resume.classic{display:block;padding:46px 52px}.resume.editorial{grid-template-columns:34% 66%}.resume.minimal{display:block;padding:44px 55px}.resume .side{background:#1b1b1d;color:#f7f1e5;padding:34px 24px}.resume .main{padding:38px 32px}.resume .side h3{color:#e0c58d;border-bottom:1px solid #746343;padding-bottom:5px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin:24px 0 9px}.resume .main h2{font:700 13px Arial;letter-spacing:1.5px;text-transform:uppercase;color:#9b7940;border-bottom:1px solid #d9c9a8;padding-bottom:6px;margin:22px 0 10px}.resume h1{font:700 29px Georgia,serif;letter-spacing:.2px;margin:0 0 5px}.resume .role{color:#9b7940;font-size:12px;letter-spacing:1.3px;text-transform:uppercase}.resume p{font-size:11px;line-height:1.55;margin:5px 0}.resume .side p{color:#e4ded2}.resume ul{margin:5px 0 10px;padding-left:15px}.resume li{font-size:11px;line-height:1.55;margin-bottom:3px}.resume .entry{margin-bottom:13px}.resume .entry b{font-size:12px}.resume .meta{font-size:10px;color:#8a7652;margin:2px 0 4px}.resume .contact{font-size:10px;line-height:1.8;color:#d9d0bf;overflow-wrap:anywhere}.resume .photo{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid #d8bd83;margin:0 auto 18px;display:block}.resume .photo-placeholder{width:104px;height:104px;border:1px dashed #c5a66b;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;color:#d8bd83;font-size:10px;text-align:center}.resume.classic .side,.resume.minimal .side{display:none}.resume.classic .main,.resume.minimal .main{padding:0}.resume.classic h1,.resume.minimal h1{font-size:34px}.resume.classic .role,.resume.minimal .role{margin-bottom:15px}.resume.classic .contactline{border-top:1px solid #d8c9a9;border-bottom:1px solid #d8c9a9;padding:8px 0;margin:12px 0;color:#645b4c;font-size:10px}.resume.minimal h2{color:#333;border-color:#aaa}.resume.minimal .role{color:#666}
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:10;padding:20px}.modal.show{display:grid}.modal-card{max-width:650px;width:100%;background:#171719;border:1px solid var(--gold);border-radius:15px;padding:22px;max-height:90vh;overflow:auto}.modal-card h2{font:22px Georgia,serif;margin:0 0 8px}.modal-card textarea{width:100%;min-height:150px;background:#0e0e10;border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:12px}.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#e7cc91;color:#18130b;padding:10px 16px;border-radius:8px;font-weight:700;display:none;z-index:20}.small-actions{display:flex;gap:6px;flex-wrap:wrap}.divider{height:1px;background:var(--line);margin:14px 0}.footer-note{text-align:center;color:#79746a;font-size:10px;padding:0 20px 20px}
+@media(max-width:1100px){.wrap{grid-template-columns:280px 1fr}.preview-panel{grid-column:1/-1}.paper-stage{max-height:none}.resume{max-width:760px}}
+@media(max-width:700px){.top{padding:0 13px;height:auto;min-height:68px}.brand b{font-size:17px}.top-actions .btn:not(.gold){display:none}.wrap{display:flex;flex-direction:column;padding:12px}.panel{width:100%}.resume{min-width:580px}.paper-stage{padding:10px}.preview-panel{overflow:hidden}.grid2{grid-template-columns:1fr 1fr}}
+@media print{body{background:white}.top,.wrap>aside,.wrap>section:first-of-type,.preview-toolbar,.footer-note{display:none!important}.wrap{display:block;padding:0;margin:0}.preview-panel{border:0;background:white}.paper-stage{padding:0;max-height:none;overflow:visible}.resume{box-shadow:none;max-width:none;width:100%;min-height:0;break-inside:avoid}.resume .side{print-color-adjust:exact;-webkit-print-color-adjust:exact}.resume *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><div class="monogram">V</div><div><b>Vitae Luxe</b><small>AI Resume Studio</small></div></div>
+ <div class="top-actions"><button class="btn ghost" onclick="resetForm()">Reset</button><button class="btn" onclick="saveData()">Save draft</button><button class="btn gold" onclick="window.print()">Export PDF ↗</button></div>
+</header>
+<main class="wrap">
+<aside class="panel">
+ <div class="panel-head"><div><div class="eyebrow">Your workspace</div><h2>Build your resume</h2></div><span>✦</span></div>
+ <div class="panel-body">
+  <div class="section"><h3>Choose a design</h3><div class="template-grid">
+   <button class="template active" data-template="luxe" onclick="setTemplate('luxe',this)"><div class="swatch"></div><strong>Signature Luxe</strong><small>Dark sidebar · Gold accents</small></button>
+   <button class="template" data-template="editorial" onclick="setTemplate('editorial',this)"><div class="swatch"></div><strong>Modern Executive</strong><small>Classic navy editorial</small></button>
+   <button class="template" data-template="classic" onclick="setTemplate('classic',this)"><div class="swatch"></div><strong>Classic Minimal</strong><small>Clean single column</small></button>
+   <button class="template" data-template="minimal" onclick="setTemplate('minimal',this)"><div class="swatch"></div><strong>ATS Simple</strong><small>Readable · Applicant friendly</small></button>
+  </div></div>
+  <div class="section"><h3>Sections</h3><div class="tabs">
+   <button class="tab active" onclick="showTab('personal',this)">Personal</button><button class="tab" onclick="showTab('summary',this)">Summary</button><button class="tab" onclick="showTab('experience',this)">Experience</button><button class="tab" onclick="showTab('education',this)">Education</button><button class="tab" onclick="showTab('skills',this)">Skills</button><button class="tab" onclick="showTab('extras',this)">More</button>
+  </div></div>
+  <div id="editor">
+   <div class="section" data-tab="personal">
+    <h3>Personal details</h3>
+    <div class="field"><label>Full name</label><input id="name" placeholder="Your full name" oninput="render()"></div>
+    <div class="field"><label>Professional title / target role</label><input id="role" placeholder="e.g. Student · Software Developer" oninput="render()"></div>
+    <div class="grid2"><div class="field"><label>Email</label><input id="email" placeholder="you@email.com" oninput="render()"></div><div class="field"><label>Phone</label><input id="phone" placeholder="+91 ..." oninput="render()"></div></div>
+    <div class="field"><label>Location</label><input id="location" placeholder="City, Country" oninput="render()"></div>
+    <div class="field"><label>LinkedIn / Portfolio</label><input id="links" placeholder="linkedin.com/in/..." oninput="render()"></div>
+    <div class="field"><label>Profile photo</label><input id="photo" type="file" accept="image/*" onchange="loadPhoto(event)"><div class="hint">Optional. Use a clear, professional headshot.</div></div>
+   </div>
+   <div class="section" data-tab="summary" hidden>
+    <h3>Professional summary</h3><div class="field"><label>About you</label><textarea id="summary" placeholder="Write 2–4 concise lines about your strengths, interests and goals." oninput="render()"></textarea></div><button class="btn" onclick="openAI('summary')">✦ Improve with AI</button>
+   </div>
+   <div class="section" data-tab="experience" hidden>
+    <h3>Experience & projects</h3><div class="hint" style="margin-bottom:10px">Include jobs, internships, volunteering, school activities or personal projects.</div>
+    <div id="experienceList"></div><button class="btn" onclick="addEntry('experience')">＋ Add experience / project</button><button class="btn" onclick="openAI('experience')">✦ Improve wording</button>
+   </div>
+   <div class="section" data-tab="education" hidden>
+    <h3>Education</h3><div id="educationList"></div><button class="btn" onclick="addEntry('education')">＋ Add education</button>
+   </div>
+   <div class="section" data-tab="skills" hidden>
+    <h3>Skills</h3><div class="field"><label>Skills (separate with commas)</label><textarea id="skills" placeholder="Communication, HTML, CSS, Research..." oninput="render()"></textarea></div><div class="field"><label>Languages</label><input id="languages" placeholder="English, Hindi, Malayalam..." oninput="render()"></div><button class="btn" onclick="openAI('skills')">✦ Suggest / organize skills</button>
+   </div>
+   <div class="section" data-tab="extras" hidden>
+    <h3>Additional information</h3>
+    <div class="field"><label>Certifications & courses</label><textarea id="certs" placeholder="Course or certification — provider, year" oninput="render()"></textarea></div>
+    <div class="field"><label>Awards & achievements</label><textarea id="awards" placeholder="Achievement, award or recognition" oninput="render()"></textarea></div>
+    <div class="field"><label>Interests</label><input id="interests" placeholder="Technology, design, volunteering..." oninput="render()"></div>
+    <div class="field"><label>Target job description (optional)</label><textarea id="jobdesc" placeholder="Paste the role description to tailor your resume." oninput="render()"></textarea></div>
+    <button class="btn" onclick="openAI('tailor')">✦ Tailor resume to job</button>
+   </div>
+  </div>
+  <div class="divider"></div>
+  <div class="small-actions"><button class="btn" onclick="document.getElementById('importFile').click()">Import JSON</button><input id="importFile" type="file" accept=".json" hidden onchange="importJSON(event)"><button class="btn" onclick="exportJSON()">Export data</button><button class="btn" onclick="openAI('full')">AI writing assistant</button></div>
+  <p class="hint">Your draft is stored in this browser when you choose Save draft. Export your data to keep a backup.</p>
+ </div>
+</aside>
+<section class="panel">
+ <div class="panel-head"><div><div class="eyebrow">Smart writing</div><h2>AI assistant & guidance</h2></div><span>✧</span></div>
+ <div class="panel-body">
+  <div class="section"><h3>Make it stronger</h3>
+   <p class="hint">Use the assistant to turn rough notes into polished, truthful resume content. It prepares a prompt for ChatGPT; no API key is required.</p>
+   <button class="btn gold" style="width:100%;margin:5px 0 10px" onclick="openAI('full')">✦ Generate AI improvement prompt</button>
+   <button class="btn" style="width:100%" onclick="openAI('tailor')">Tailor to a job description</button>
+  </div>
+  <div class="divider"></div>
+  <div class="section"><h3>Resume quality checklist</h3>
+   <div id="checklist" class="hint">Add your details to see suggestions.</div>
+  </div>
+  <div class="divider"></div>
+  <div class="section"><h3>Useful tips</h3>
+   <p class="hint">• Keep it relevant to the role.<br>• Use measurable results where possible.<br>• Start bullets with action verbs.<br>• Never add skills or qualifications you do not have.<br>• Keep student resumes concise and project-focused.</p>
+  </div>
+  <div class="divider"></div>
+  <div class="section"><h3>Starter content (editable)</h3>
+   <p class="hint">A few project and study references from your earlier chats are included as optional draft entries. Confirm dates, exact titles and your contribution before using them in a real application.</p>
+   <button class="btn" onclick="addKnown()">＋ Add my known projects & study context</button>
+  </div>
+ </div>
+</section>
+<section class="panel preview-panel">
+ <div class="preview-toolbar"><div><b>Live preview</b> <span>· Updates as you type</span></div><div class="small-actions"><button class="btn" onclick="downloadHTML()">Download HTML</button><button class="btn gold" onclick="window.print()">PDF / Print</button></div></div>
+ <div class="paper-stage"><article id="resume" class="resume luxe">
+  <aside class="side"><div id="photoSlot" class="photo-placeholder">PHOTO<br>OPTIONAL</div><div class="contact" id="contactPreview"></div><h3>Skills</h3><div id="skillsPreview"></div><h3>Languages</h3><div id="languagesPreview"></div><h3>Additional</h3><div id="interestsPreview"></div></aside>
+  <div class="main"><header><h1 id="namePreview">Your Name</h1><div class="role" id="rolePreview">Professional Title</div><div class="contactline" id="contactLine"></div></header><section><h2>Profile</h2><p id="summaryPreview">Your professional summary will appear here. Add a few lines about your strengths, experience and career goals.</p></section><section><h2>Experience & Projects</h2><div id="experiencePreview"></div></section><section><h2>Education</h2><div id="educationPreview"></div></section><section id="extraSection"><h2>Certifications & Achievements</h2><div id="extrasPreview"></div></section></div>
+ </article></div>
+</section>
+</main>
+<div class="footer-note">Vitae Luxe · Your story, thoughtfully presented. Review all details before sharing.</div>
+<div class="modal" id="aiModal"><div class="modal-card"><div class="eyebrow">Vitae Luxe · AI writing studio</div><h2 id="modalTitle">Your AI prompt</h2><p class="hint">Copy this prompt into ChatGPT. Review every suggestion and keep only information that is accurate.</p><textarea id="aiPrompt"></textarea><div class="modal-actions"><button class="btn" onclick="closeAI()">Close</button><button class="btn gold" onclick="copyPrompt()">Copy prompt</button><button class="btn" onclick="window.open('https://chatgpt.com/','_blank')">Open ChatGPT ↗</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const fields=['name','role','email','phone','location','links','summary','skills','languages','certs','awards','interests','jobdesc'];
+let photoData='', template='luxe', exp=[], edu=[];
+function val(id){return document.getElementById(id)?.value?.trim()||''}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function lines(s){return (s||'').split(/\n|,/).map(x=>x.trim()).filter(Boolean)}
+function setTemplate(t,el){template=t;document.querySelectorAll('.template').forEach(x=>x.classList.remove('active'));el.classList.add('active');render()}
+function showTab(t,el){document.querySelectorAll('[data-tab]').forEach(x=>x.hidden=x.dataset.tab!==t);document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));el.classList.add('active')}
+function addEntry(type,data={}){let arr=type==='experience'?exp:edu;arr.push({title:data.title||'',org:data.org||'',date:data.date||'',desc:data.desc||''});renderEditors()}
+function removeEntry(type,i){(type==='experience'?exp:edu).splice(i,1);renderEditors();render()}
+function renderEditors(){['experience','education'].forEach(type=>{let arr=type==='experience'?exp:edu,el=document.getElementById(type==='experience'?'experienceList':'educationList');el.innerHTML=arr.map((e,i)=>`<div class="field" style="border:1px solid #34312b;padding:10px;border-radius:9px;margin-bottom:10px"><div class="field"><label>${type==='experience'?'Role / project':'Qualification'}</label><input value="${esc(e.title)}" oninput="${type}[${i}].title=this.value;render()"></div><div class="field"><label>${type==='experience'?'Company / organization':'School / institution'}</label><input value="${esc(e.org)}" oninput="${type}[${i}].org=this.value;render()"></div><div class="field"><label>Date / duration</label><input value="${esc(e.date)}" oninput="${type}[${i}].date=this.value;render()"></div><div class="field"><label>Description / highlights</label><textarea oninput="${type}[${i}].desc=this.value;render()">${esc(e.desc)}</textarea></div><button class="btn" onclick="removeEntry('${type}',${i})">Remove</button></div>`).join('')||'<p class="hint">Nothing added yet.</p>'})}
+function loadPhoto(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{photoData=r.result;render()};r.readAsDataURL(f)}
+function render(){let name=val('name')||'Your Name',role=val('role')||'Professional Title';document.getElementById('resume').className='resume '+template;document.getElementById('namePreview').textContent=name;document.getElementById('rolePreview').textContent=role;document.getElementById('summaryPreview').textContent=val('summary')||'Your professional summary will appear here. Add a few lines about your strengths, experience and career goals.';
+let contact=[val('email'),val('phone'),val('location'),val('links')].filter(Boolean);document.getElementById('contactPreview').innerHTML=contact.map(esc).join('<br>')||'Email · Phone · Location';document.getElementById('contactLine').textContent=contact.join('  •  ');
+let skills=lines(val('skills'));document.getElementById('skillsPreview').innerHTML=skills.length?'<ul>'+skills.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p>Add relevant skills</p>';document.getElementById('languagesPreview').innerHTML=lines(val('languages')).map(esc).join('<br>')||'Add languages';document.getElementById('interestsPreview').textContent=[val('interests')].filter(Boolean).join('')||'';
+document.getElementById('photoSlot').outerHTML=photoData?`<img class="photo" id="photoSlot" src="${photoData}">`:'<div id="photoSlot" class="photo-placeholder">PHOTO<br>OPTIONAL</div>';
+document.getElementById('experiencePreview').innerHTML=exp.map(e=>`<div class="entry"><b>${esc(e.title||'Role / Project')}</b><div class="meta">${esc(e.org)} ${e.date?'· '+esc(e.date):''}</div><p>${esc(e.desc)}</p></div>`).join('')||'<p>Add work experience, internships or projects.</p>';
+document.getElementById('educationPreview').innerHTML=edu.map(e=>`<div class="entry"><b>${esc(e.title||'Qualification')}</b><div class="meta">${esc(e.org)} ${e.date?'· '+esc(e.date):''}</div><p>${esc(e.desc)}</p></div>`).join('')||'<p>Add your education details.</p>';
+let extra=[...lines(val('certs')).map(x=>'Certification: '+x),...lines(val('awards')).map(x=>'Achievement: '+x)];document.getElementById('extrasPreview').innerHTML=extra.length?'<ul>'+extra.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p>Add certifications or achievements.</p>';
+let checks=[];if(!val('name'))checks.push('Add your full name.');if(!val('email')&&!val('phone'))checks.push('Add at least one contact method.');if(!val('summary'))checks.push('Write a short professional summary.');if(!exp.length)checks.push('Add at least one project, activity or work entry.');if(!edu.length)checks.push('Add your education.');if(!skills.length)checks.push('List relevant skills.');document.getElementById('checklist').innerHTML=checks.length?'<ul>'+checks.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<b style="color:#d8b875">Looking good.</b> Review spelling, dates and contact details before exporting.'}
+function getData(){let d={};fields.forEach(k=>d[k]=val(k));d.exp=exp;d.edu=edu;d.template=template;d.photoData=photoData;return d}
+function setData(d){fields.forEach(k=>{if(document.getElementById(k))document.getElementById(k).value=d[k]||''});exp=d.exp||[];edu=d.edu||[];photoData=d.photoData||'';template=d.template||'luxe';document.querySelectorAll('.template').forEach(x=>x.classList.toggle('active',x.dataset.template===template));renderEditors();render()}
+function saveData(){localStorage.setItem('vitaeLuxeDraft',JSON.stringify(getData()));toast('Draft saved in this browser.')}
+function resetForm(){if(!confirm('Clear the current resume? Export a backup first if needed.'))return;fields.forEach(k=>{if(document.getElementById(k))document.getElementById(k).value=''});exp=[];edu=[];photoData='';renderEditors();render()}
+function exportJSON(){let blob=new Blob([JSON.stringify(getData(),null,2)],{type:'application/json'});downloadBlob(blob,'vitae-luxe-resume-data.json')}
+function importJSON(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{setData(JSON.parse(r.result));toast('Resume data imported.')}catch(e){alert('That file is not valid Vitae Luxe JSON.')}};r.readAsText(f)}
+function downloadBlob(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+function downloadHTML(){let clone=document.documentElement.cloneNode(true);clone.querySelectorAll('.modal,.toast').forEach(x=>x.remove());let blob=new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html'});downloadBlob(blob,'vitae-luxe-resume.html')}
+function addKnown(){if(!confirm('Add optional draft entries based on earlier chats? Please verify all details before using them.'))return;exp.push({title:'Amcor Operations — Job Tracker Web App',org:'Personal / family-business project',date:'Dates to confirm',desc:'Worked on the planning and development of a web-based job tracking interface, including job search, dispatch tracking, category filters and database integration planning. Confirm your exact responsibilities and technologies before use.'});exp.push({title:'Housekeeping Checklist App Concept',org:'Personal project concept',date:'Dates to confirm',desc:'Designed requirements for a date-based housekeeping checklist covering multiple locations, completion status and configurable activity frequencies. Confirm whether this was implemented or remains a concept.'});edu.push({title:'Class 11 admission preparation',org:'Nirmala Matha School — admission screening preparation',date:'Year to confirm',desc:'Academic preparation context only. Replace with your actual school, grade, board and dates before using this resume.'});renderEditors();render();toast('Draft references added. Verify before using.')}
+function promptText(kind){let d=getData(),base=`You are an expert resume editor. Improve the resume content below. Be truthful: do not invent qualifications, dates, employers, metrics, awards or skills. Keep language clear, specific and ATS-friendly. If information is missing, ask questions or mark [ADD DETAIL]. Return polished text with clear headings.\n\nRESUME DATA:\n${JSON.stringify(d,null,2)}`;
+if(kind==='summary')return `Write 3 alternative professional summaries using only the following facts. One student/early-career version and one professional version if appropriate. Avoid exaggeration.\nName: ${d.name}\nTarget role: ${d.role}\nExperience/projects: ${JSON.stringify(d.exp)}\nEducation: ${JSON.stringify(d.edu)}\nSkills: ${d.skills}\nInterests: ${d.interests}`;
+if(kind==='skills')return `Organize these existing skills into sensible categories and suggest additional skills only as questions for the user to confirm. Do not claim the user has a skill without evidence.\nSkills: ${d.skills}\nProjects: ${JSON.stringify(d.exp)}\nTarget role: ${d.role}`;
+if(kind==='experience')return `Rewrite these experience/project descriptions as concise, impact-focused resume bullets. Do not invent outcomes or numbers. Flag where measurable details are missing.\n${JSON.stringify(d.exp,null,2)}`;
+if(kind==='tailor')return `Tailor this resume to the job description. Identify relevant keywords, recommend honest edits, and list missing requirements without fabricating experience. Resume:\n${base}\n\nJOB DESCRIPTION:\n${d.jobdesc}`;
+return base+'\n\nPlease first identify missing information, then provide improved content and a concise list of questions I should answer.'}
+function openAI(kind){document.getElementById('modalTitle').textContent=kind==='tailor'?'Tailor your resume':kind==='summary'?'Write a stronger summary':'AI writing assistant';document.getElementById('aiPrompt').value=promptText(kind);document.getElementById('aiModal').classList.add('show')}
+function closeAI(){document.getElementById('aiModal').classList.remove('show')}
+async function copyPrompt(){let t=document.getElementById('aiPrompt').value;try{await navigator.clipboard.writeText(t);toast('Prompt copied. Paste it into ChatGPT.')}catch(e){document.getElementById('aiPrompt').select();document.execCommand('copy');toast('Prompt copied.')}}
+function toast(s){let el=document.getElementById('toast');el.textContent=s;el.style.display='block';setTimeout(()=>el.style.display='none',2400)}
+(function init(){addEntry('experience');addEntry('education');let saved=localStorage.getItem('vitaeLuxeDraft');if(saved){try{setData(JSON.parse(saved))}catch(e){render()}}else render()})();
+</script>
+</body></html>
